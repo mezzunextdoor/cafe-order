@@ -1,0 +1,44 @@
+package cafe.panel;
+
+import javax.swing.JPanel;
+import javax.swing.border.EmptyBorder;
+import javax.swing.JButton;
+import java.awt.Color;
+import java.awt.Font;
+import java.awt.CardLayout;
+
+public class Container extends JPanel {
+
+	private static final long serialVersionUID = 1L;
+
+	/**
+	 * Create the panel.
+	 */
+	public Container() {
+		setLayout(null);
+		
+		
+		JPanel container = new JPanel();
+		container.setBounds(0, 0, 462, 447);
+		container.setBorder(new EmptyBorder(5, 5, 5, 5));
+		add(container);
+
+		PanelCoffee coffeePanel = new PanelCoffee();
+		coffeePanel.setVisible(false);
+		container.setLayout(new CardLayout(0, 0));
+		container.add(coffeePanel, "name_20679652802900");  // contentPane에 추가
+
+		PanelJuce jucePanel = new PanelJuce();
+		jucePanel.setVisible(false);
+		container.add(jucePanel, "name_20679658882800");
+		
+		PanelTea TeaPanel = new PanelTea();
+		TeaPanel.setVisible(false);
+		container.add(TeaPanel, "name_20679664392200");
+		
+		PanelDessert dessertPanel = new PanelDessert();
+		dessertPanel.setVisible(false);
+		container.add(dessertPanel, "name_20679669752600");
+	}
+
+}

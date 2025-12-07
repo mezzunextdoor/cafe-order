@@ -1,0 +1,42 @@
+package cafe.panel;
+
+import javax.swing.JPanel;
+import java.awt.CardLayout;
+
+public class card extends JPanel {
+
+	private static final long serialVersionUID = 1L;
+
+	/**
+	 * Create the panel.
+	 */
+	public card() {
+		setLayout(new CardLayout(0, 0));
+
+		setContentPane(contentPane);
+		contentPane.setLayout(null);
+		
+		PanelCoffee panelCoffee = new PanelCoffee();  // 커피 객체 생성
+		panelCoffee.setBounds(0, 31, 462, 447);  // 위치 및 크기 설정
+		panelCoffee.setVisible(false);  // 처음에는 보이지 않도록 설정
+		contentPane.add(panelCoffee);
+		panelCoffee.setLayout(null);
+		
+		PanelJuce panelJuce = new PanelJuce();
+		panelJuce.setBounds(0, 31, 462, 447); 
+		panelJuce.setVisible(false); 
+		contentPane.add(panelJuce);
+		panelJuce.setLayout(null);
+		
+		PanelTea panelTea = new PanelTea();
+		panelTea.setBounds(0, 31, 462, 447);
+		panelTea.setVisible(false);
+		contentPane.add(panelTea);
+		
+		PanelDessert panelDessert = new PanelDessert();
+		panelDessert.setBounds(0, 31, 462, 447);
+		panelDessert.setVisible(false);
+		contentPane.add(panelDessert);
+	}
+
+}

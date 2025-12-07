@@ -1,0 +1,254 @@
+package cafe;
+
+import java.awt.EventQueue;
+
+import javax.swing.JFrame;
+import javax.swing.JPanel;
+import javax.swing.border.EmptyBorder;
+import java.awt.CardLayout;
+import javax.swing.JMenuBar;
+import javax.swing.JMenu;
+import java.awt.Font;
+import java.awt.FlowLayout;
+import java.awt.GridLayout;
+import javax.swing.JButton;
+import javax.swing.JLabel;
+import javax.swing.JSeparator;
+import javax.swing.JScrollBar;
+import com.jgoodies.forms.layout.FormLayout;
+import com.jgoodies.forms.layout.ColumnSpec;
+import com.jgoodies.forms.layout.RowSpec;
+import javax.swing.JScrollPane;
+import java.awt.BorderLayout;
+import java.awt.GridBagLayout;
+import java.awt.GridBagConstraints;
+import java.awt.Insets;
+import javax.swing.BoxLayout;
+import javax.swing.SpringLayout;
+import javax.swing.GroupLayout;
+import javax.swing.GroupLayout.Alignment;
+import javax.swing.JSplitPane;
+import javax.swing.JTextArea;
+import com.jgoodies.forms.layout.FormSpecs;
+import net.miginfocom.swing.MigLayout;
+import java.awt.event.ActionListener;
+import java.awt.event.ActionEvent;
+import javax.swing.ImageIcon;
+
+public class Juce extends JFrame {
+
+	private static final long serialVersionUID = 1L;
+	private JPanel contentPane;
+
+	/**
+	 * Launch the application.
+	 */
+	public static void main(String[] args) {
+		EventQueue.invokeLater(new Runnable() {
+			public void run() {
+				try {
+					Juce frame = new Juce();
+					frame.setVisible(true);
+				} catch (Exception e) {
+					e.printStackTrace();
+				}
+			}
+		});
+	}
+
+	/**
+	 * Create the frame.
+	 */
+	public Juce() {
+		setTitle("주문하기");
+		setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
+		setBounds(100, 100, 478, 755);
+		
+		JMenuBar menuBar = new JMenuBar();
+		setJMenuBar(menuBar);
+		
+		JMenu coffee = new JMenu("커피");
+		coffee.setFont(new Font("맑은 고딕", Font.BOLD, 18));
+		menuBar.add(coffee);
+		
+		JMenu juce = new JMenu("주스/에이드");
+		juce.setFont(new Font("맑은 고딕", Font.BOLD, 18));
+		menuBar.add(juce);
+		
+		JMenu tea = new JMenu("차");
+		tea.setFont(new Font("맑은 고딕", Font.BOLD, 18));
+		menuBar.add(tea);
+		
+		JMenu dessert = new JMenu("디저트");
+		dessert.setFont(new Font("맑은 고딕", Font.BOLD, 18));
+		menuBar.add(dessert);
+		contentPane = new JPanel();
+		contentPane.setBorder(new EmptyBorder(5, 5, 5, 5));
+
+		setContentPane(contentPane);
+		contentPane.setLayout(null);
+		
+		JPanel orderQuantity = new JPanel();
+		orderQuantity.setBounds(0, 447, 462, 238);
+		contentPane.add(orderQuantity);
+		
+		JPanel panelcoffee = new JPanel();
+		panelcoffee.setBounds(0, 0, 462, 447);
+		contentPane.add(panelcoffee);
+		panelcoffee.setLayout(null);
+		
+		JPanel iceAmericano = new JPanel();
+		iceAmericano.setBounds(15, 23, 134, 198);
+		panelcoffee.add(iceAmericano);
+		iceAmericano.setLayout(new FlowLayout(FlowLayout.CENTER, 5, 5));
+		
+		JLabel lblNewLabel = new JLabel("");
+		iceAmericano.add(lblNewLabel);
+		lblNewLabel.setIcon(new ImageIcon("D:\\Java\\Workspace\\Project\\icon\\iceamericano.png"));
+		
+		JLabel lblNewLabel_1 = new JLabel("아메리카노(ICE)");
+		lblNewLabel_1.setFont(new Font("굴림", Font.PLAIN, 13));
+		iceAmericano.add(lblNewLabel_1);
+		
+		JLabel lblNewLabel_2 = new JLabel("2,000원");
+		lblNewLabel_2.setFont(new Font("굴림", Font.PLAIN, 13));
+		iceAmericano.add(lblNewLabel_2);
+		
+		JPanel hotAmericano = new JPanel();
+		hotAmericano.setBounds(164, 23, 134, 198);
+		panelcoffee.add(hotAmericano);
+		hotAmericano.setLayout(new FlowLayout(FlowLayout.CENTER, 5, 5));
+		
+		JLabel lblNewLabel_3 = new JLabel("");
+		lblNewLabel_3.setIcon(new ImageIcon("D:\\Java\\Workspace\\Project\\icon\\hotamericano.png"));
+		hotAmericano.add(lblNewLabel_3);
+		
+		JLabel lblNewLabel_1_1 = new JLabel("아메리카노(HOT)");
+		lblNewLabel_1_1.setLocation(16, 150);
+		lblNewLabel_1_1.setFont(new Font("굴림", Font.PLAIN, 13));
+		hotAmericano.add(lblNewLabel_1_1);
+		
+		JLabel lblNewLabel_2_1 = new JLabel("1,500원");
+		lblNewLabel_2_1.setFont(new Font("굴림", Font.PLAIN, 13));
+		hotAmericano.add(lblNewLabel_2_1);
+		
+		JPanel latte = new JPanel();
+		latte.setBounds(313, 23, 134, 198);
+		panelcoffee.add(latte);
+		latte.setLayout(null);
+		
+		JLabel lblNewLabel_4 = new JLabel("");
+		lblNewLabel_4.setBounds(2, 5, 130, 130);
+		lblNewLabel_4.setIcon(new ImageIcon("D:\\Java\\Workspace\\Project\\icon\\latte.png"));
+		latte.add(lblNewLabel_4);
+		
+		JLabel lblNewLabel_1_2 = new JLabel("카페라떼");
+		lblNewLabel_1_2.setBounds(41, 140, 52, 16);
+		lblNewLabel_1_2.setFont(new Font("굴림", Font.PLAIN, 13));
+		latte.add(lblNewLabel_1_2);
+		
+		JLabel lblNewLabel_2_2 = new JLabel("3,000원");
+		lblNewLabel_2_2.setBounds(45, 160, 45, 16);
+		lblNewLabel_2_2.setFont(new Font("굴림", Font.PLAIN, 13));
+		latte.add(lblNewLabel_2_2);
+		
+		JPanel espresso = new JPanel();
+		espresso.setLayout(null);
+		espresso.setBounds(15, 238, 134, 198);
+		panelcoffee.add(espresso);
+		
+		JLabel lblNewLabel_4_1 = new JLabel("");
+		lblNewLabel_4_1.setIcon(new ImageIcon("D:\\Java\\Workspace\\Project\\icon\\espresso.png"));
+		lblNewLabel_4_1.setBounds(2, 5, 130, 130);
+		espresso.add(lblNewLabel_4_1);
+		
+		JLabel lblNewLabel_1_2_1 = new JLabel("에스프레소");
+		lblNewLabel_1_2_1.setFont(new Font("굴림", Font.PLAIN, 13));
+		lblNewLabel_1_2_1.setBounds(35, 140, 65, 16);
+		espresso.add(lblNewLabel_1_2_1);
+		
+		JLabel lblNewLabel_2_2_1 = new JLabel("1,500원");
+		lblNewLabel_2_2_1.setFont(new Font("굴림", Font.PLAIN, 13));
+		lblNewLabel_2_2_1.setBounds(45, 160, 45, 16);
+		espresso.add(lblNewLabel_2_2_1);
+		
+		JPanel panelcoffee_1 = new JPanel();
+		panelcoffee_1.setLayout(null);
+		panelcoffee_1.setBounds(0, 0, 462, 447);
+		contentPane.add(panelcoffee_1);
+		
+		JPanel iceAmericano_1 = new JPanel();
+		iceAmericano_1.setBounds(15, 23, 134, 198);
+		panelcoffee_1.add(iceAmericano_1);
+		iceAmericano_1.setLayout(new FlowLayout(FlowLayout.CENTER, 5, 5));
+		
+		JLabel lblNewLabel_5 = new JLabel("");
+		lblNewLabel_5.setIcon(new ImageIcon("D:\\Java\\Workspace\\Project\\icon\\iceamericano.png"));
+		iceAmericano_1.add(lblNewLabel_5);
+		
+		JLabel lblNewLabel_1_3 = new JLabel("아메리카노(ICE)");
+		lblNewLabel_1_3.setFont(new Font("굴림", Font.PLAIN, 13));
+		iceAmericano_1.add(lblNewLabel_1_3);
+		
+		JLabel lblNewLabel_2_3 = new JLabel("2,000원");
+		lblNewLabel_2_3.setFont(new Font("굴림", Font.PLAIN, 13));
+		iceAmericano_1.add(lblNewLabel_2_3);
+		
+		JPanel hotAmericano_1 = new JPanel();
+		hotAmericano_1.setBounds(164, 23, 134, 198);
+		panelcoffee_1.add(hotAmericano_1);
+		hotAmericano_1.setLayout(new FlowLayout(FlowLayout.CENTER, 5, 5));
+		
+		JLabel lblNewLabel_3_1 = new JLabel("");
+		lblNewLabel_3_1.setIcon(new ImageIcon("D:\\Java\\Workspace\\Project\\icon\\hotamericano.png"));
+		hotAmericano_1.add(lblNewLabel_3_1);
+		
+		JLabel lblNewLabel_1_1_1 = new JLabel("아메리카노(HOT)");
+		lblNewLabel_1_1_1.setFont(new Font("굴림", Font.PLAIN, 13));
+		hotAmericano_1.add(lblNewLabel_1_1_1);
+		
+		JLabel lblNewLabel_2_1_1 = new JLabel("1,500원");
+		lblNewLabel_2_1_1.setFont(new Font("굴림", Font.PLAIN, 13));
+		hotAmericano_1.add(lblNewLabel_2_1_1);
+		
+		JPanel latte_1 = new JPanel();
+		latte_1.setLayout(null);
+		latte_1.setBounds(313, 23, 134, 198);
+		panelcoffee_1.add(latte_1);
+		
+		JLabel lblNewLabel_4_2 = new JLabel("");
+		lblNewLabel_4_2.setIcon(new ImageIcon("D:\\Java\\Workspace\\Project\\icon\\latte.png"));
+		lblNewLabel_4_2.setBounds(2, 5, 130, 130);
+		latte_1.add(lblNewLabel_4_2);
+		
+		JLabel lblNewLabel_1_2_2 = new JLabel("카페라떼");
+		lblNewLabel_1_2_2.setFont(new Font("굴림", Font.PLAIN, 13));
+		lblNewLabel_1_2_2.setBounds(41, 140, 52, 16);
+		latte_1.add(lblNewLabel_1_2_2);
+		
+		JLabel lblNewLabel_2_2_2 = new JLabel("3,000원");
+		lblNewLabel_2_2_2.setFont(new Font("굴림", Font.PLAIN, 13));
+		lblNewLabel_2_2_2.setBounds(45, 160, 45, 16);
+		latte_1.add(lblNewLabel_2_2_2);
+		
+		JPanel espresso_1 = new JPanel();
+		espresso_1.setLayout(null);
+		espresso_1.setBounds(15, 238, 134, 198);
+		panelcoffee_1.add(espresso_1);
+		
+		JLabel lblNewLabel_4_1_1 = new JLabel("");
+		lblNewLabel_4_1_1.setIcon(new ImageIcon("D:\\Java\\Workspace\\Project\\icon\\espresso.png"));
+		lblNewLabel_4_1_1.setBounds(2, 5, 130, 130);
+		espresso_1.add(lblNewLabel_4_1_1);
+		
+		JLabel lblNewLabel_1_2_1_1 = new JLabel("에스프레소");
+		lblNewLabel_1_2_1_1.setFont(new Font("굴림", Font.PLAIN, 13));
+		lblNewLabel_1_2_1_1.setBounds(35, 140, 65, 16);
+		espresso_1.add(lblNewLabel_1_2_1_1);
+		
+		JLabel lblNewLabel_2_2_1_1 = new JLabel("1,500원");
+		lblNewLabel_2_2_1_1.setFont(new Font("굴림", Font.PLAIN, 13));
+		lblNewLabel_2_2_1_1.setBounds(45, 160, 45, 16);
+		espresso_1.add(lblNewLabel_2_2_1_1);
+	}
+}

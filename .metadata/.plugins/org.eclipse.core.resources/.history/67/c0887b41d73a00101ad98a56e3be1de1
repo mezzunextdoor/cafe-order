@@ -1,0 +1,66 @@
+package cafe;
+
+import java.awt.EventQueue;
+
+import javax.swing.JFrame;
+import javax.swing.JPanel;
+import javax.swing.border.EmptyBorder;
+import java.awt.CardLayout;
+import javax.swing.JMenuBar;
+import javax.swing.JMenu;
+import java.awt.Font;
+
+public class Order extends JFrame {
+
+	private static final long serialVersionUID = 1L;
+	private JPanel contentPane;
+
+	/**
+	 * Launch the application.
+	 */
+	public static void main(String[] args) {
+		EventQueue.invokeLater(new Runnable() {
+			public void run() {
+				try {
+					Order frame = new Order();
+					frame.setVisible(true);
+				} catch (Exception e) {
+					e.printStackTrace();
+				}
+			}
+		});
+	}
+
+	/**
+	 * Create the frame.
+	 */
+	public Order() {
+		setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
+		setBounds(100, 100, 418, 578);
+		
+		JMenuBar menuBar = new JMenuBar();
+		setJMenuBar(menuBar);
+		
+		JMenu coffee = new JMenu("커피");
+		coffee.setFont(new Font("맑은 고딕", Font.BOLD, 18));
+		menuBar.add(coffee);
+		
+		JMenu juce = new JMenu("주스/에이드");
+		juce.setFont(new Font("맑은 고딕", Font.BOLD, 18));
+		menuBar.add(juce);
+		
+		JMenu tea = new JMenu("차");
+		tea.setFont(new Font("맑은 고딕", Font.BOLD, 18));
+		menuBar.add(tea);
+		
+		JMenu dessert = new JMenu("디저트");
+		dessert.setFont(new Font("맑은 고딕", Font.BOLD, 18));
+		menuBar.add(dessert);
+		contentPane = new JPanel();
+		contentPane.setBorder(new EmptyBorder(5, 5, 5, 5));
+
+		setContentPane(contentPane);
+		contentPane.setLayout(new CardLayout(0, 0));
+	}
+
+}

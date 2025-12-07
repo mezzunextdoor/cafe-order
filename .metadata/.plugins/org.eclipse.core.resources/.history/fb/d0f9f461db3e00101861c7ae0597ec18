@@ -1,0 +1,84 @@
+package cafe.panel;
+
+import javax.swing.JPanel;
+import javax.swing.JLabel;
+import javax.swing.ImageIcon;
+import java.awt.Font;
+
+public class Tea extends JPanel {
+
+	private static final long serialVersionUID = 1L;
+
+	/**
+	 * Create the panel.
+	 */
+	public Tea() {
+		setLayout(null);
+		
+		JPanel panelTea = new JPanel();
+		panelTea.setLayout(null);
+		panelTea.setBounds(0, 0, 462, 447);
+		add(panelTea);
+		
+		JPanel greenTea = new JPanel();
+		greenTea.setLayout(null);
+		greenTea.setBounds(313, 23, 134, 198);
+		panelTea.add(greenTea);
+		
+		JLabel lblNewLabel_4 = new JLabel("");
+		lblNewLabel_4.setIcon(new ImageIcon("D:\\Java\\Workspace\\Project\\icon\\greentea.png"));
+		lblNewLabel_4.setBounds(2, 5, 130, 130);
+		greenTea.add(lblNewLabel_4);
+		
+		JLabel lblNewLabel_1_2 = new JLabel("녹차");
+		lblNewLabel_1_2.setFont(new Font("굴림", Font.PLAIN, 13));
+		lblNewLabel_1_2.setBounds(54, 140, 26, 16);
+		greenTea.add(lblNewLabel_1_2);
+		
+		JLabel lblNewLabel_2_2 = new JLabel("3,000원");
+		lblNewLabel_2_2.setFont(new Font("굴림", Font.PLAIN, 13));
+		lblNewLabel_2_2.setBounds(45, 160, 45, 16);
+		greenTea.add(lblNewLabel_2_2);
+		
+		JPanel peppermintTea = new JPanel();
+		peppermintTea.setLayout(null);
+		peppermintTea.setBounds(15, 23, 134, 198);
+		panelTea.add(peppermintTea);
+		
+		JLabel lblNewLabel_4_2 = new JLabel("");
+		lblNewLabel_4_2.setIcon(new ImageIcon("D:\\Java\\Workspace\\Project\\icon\\pepperminttea.png"));
+		lblNewLabel_4_2.setBounds(2, 5, 130, 130);
+		peppermintTea.add(lblNewLabel_4_2);
+		
+		JLabel lblNewLabel_1_2_2 = new JLabel("페퍼민트차");
+		lblNewLabel_1_2_2.setFont(new Font("굴림", Font.PLAIN, 13));
+		lblNewLabel_1_2_2.setBounds(35, 140, 65, 16);
+		peppermintTea.add(lblNewLabel_1_2_2);
+		
+		JLabel lblNewLabel_2_2_2 = new JLabel("3,800원");
+		lblNewLabel_2_2_2.setFont(new Font("굴림", Font.PLAIN, 13));
+		lblNewLabel_2_2_2.setBounds(45, 160, 45, 16);
+		peppermintTea.add(lblNewLabel_2_2_2);
+		
+		JPanel yujaTea = new JPanel();
+		yujaTea.setLayout(null);
+		yujaTea.setBounds(164, 23, 134, 198);
+		panelTea.add(yujaTea);
+		
+		JLabel lblNewLabel_4_3 = new JLabel("");
+		lblNewLabel_4_3.setIcon(new ImageIcon("D:\\Java\\Workspace\\Project\\icon\\yujatea.png"));
+		lblNewLabel_4_3.setBounds(2, 5, 130, 130);
+		yujaTea.add(lblNewLabel_4_3);
+		
+		JLabel lblNewLabel_1_2_3 = new JLabel("유자차");
+		lblNewLabel_1_2_3.setFont(new Font("굴림", Font.PLAIN, 13));
+		lblNewLabel_1_2_3.setBounds(48, 140, 39, 16);
+		yujaTea.add(lblNewLabel_1_2_3);
+		
+		JLabel lblNewLabel_2_2_3 = new JLabel("3,700원");
+		lblNewLabel_2_2_3.setFont(new Font("굴림", Font.PLAIN, 13));
+		lblNewLabel_2_2_3.setBounds(45, 160, 45, 16);
+		yujaTea.add(lblNewLabel_2_2_3);
+
+	}
+}

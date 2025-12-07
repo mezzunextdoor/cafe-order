@@ -1,0 +1,66 @@
+package cafe.panel;
+
+import java.awt.EventQueue;
+
+import javax.swing.JFrame;
+import javax.swing.JPanel;
+import javax.swing.border.EmptyBorder;
+import java.awt.CardLayout;
+
+public class Card extends JFrame {
+
+	private static final long serialVersionUID = 1L;
+	private JPanel contentPane;
+
+	/**
+	 * Launch the application.
+	 */
+	public static void main(String[] args) {
+		EventQueue.invokeLater(new Runnable() {
+			public void run() {
+				try {
+					Card frame = new Card();
+					frame.setVisible(true);
+				} catch (Exception e) {
+					e.printStackTrace();
+				}
+			}
+		});
+	}
+
+	/**
+	 * Create the frame.
+	 */
+	public Card() {
+		setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
+		setBounds(100, 100, 502, 537);
+		contentPane = new JPanel();
+		contentPane.setBorder(new EmptyBorder(5, 5, 5, 5));
+
+		setContentPane(contentPane);
+		
+		PanelCoffee panelCoffee = new PanelCoffee();  // 커피 객체 생성
+		panelCoffee.setBounds(0, 31, 462, 447);  // 위치 및 크기 설정
+		panelCoffee.setVisible(false);
+		contentPane.setLayout(new CardLayout(0, 0));
+		contentPane.add(panelCoffee, "name_19438848280900");
+		panelCoffee.setLayout(null);
+		
+		PanelJuce panelJuce = new PanelJuce();
+		panelJuce.setBounds(0, 31, 462, 447); 
+		panelJuce.setVisible(false); 
+		contentPane.add(panelJuce, "name_19438854293700");
+		panelJuce.setLayout(null);
+		
+		PanelTea panelTea = new PanelTea();
+		panelTea.setBounds(0, 31, 462, 447);
+		panelTea.setVisible(false);
+		contentPane.add(panelTea, "name_19438860147400");
+		
+		PanelDessert panelDessert = new PanelDessert();
+		panelDessert.setBounds(0, 31, 462, 447);
+		panelDessert.setVisible(false);
+		contentPane.add(panelDessert, "name_19438866103700");
+	}
+
+}

@@ -1,0 +1,99 @@
+package cafe;
+
+import java.awt.EventQueue;
+
+import javax.swing.JFrame;
+import javax.swing.JPanel;
+import javax.swing.border.EmptyBorder;
+import java.awt.CardLayout;
+import javax.swing.JMenuBar;
+import javax.swing.JMenu;
+import java.awt.Font;
+import java.awt.FlowLayout;
+import java.awt.GridLayout;
+import javax.swing.JButton;
+import javax.swing.JLabel;
+import javax.swing.JSeparator;
+import javax.swing.JScrollBar;
+
+public class Order extends JFrame {
+
+	private static final long serialVersionUID = 1L;
+	private JPanel contentPane;
+
+	/**
+	 * Launch the application.
+	 */
+	public static void main(String[] args) {
+		EventQueue.invokeLater(new Runnable() {
+			public void run() {
+				try {
+					Order frame = new Order();
+					frame.setVisible(true);
+				} catch (Exception e) {
+					e.printStackTrace();
+				}
+			}
+		});
+	}
+
+	/**
+	 * Create the frame.
+	 */
+	public Order() {
+		setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
+		setBounds(100, 100, 418, 704);
+		
+		JMenuBar menuBar = new JMenuBar();
+		setJMenuBar(menuBar);
+		
+		JMenu coffee = new JMenu("커피");
+		coffee.setFont(new Font("맑은 고딕", Font.BOLD, 18));
+		menuBar.add(coffee);
+		
+		JMenu juce = new JMenu("주스/에이드");
+		juce.setFont(new Font("맑은 고딕", Font.BOLD, 18));
+		menuBar.add(juce);
+		
+		JMenu tea = new JMenu("차");
+		tea.setFont(new Font("맑은 고딕", Font.BOLD, 18));
+		menuBar.add(tea);
+		
+		JMenu dessert = new JMenu("디저트");
+		dessert.setFont(new Font("맑은 고딕", Font.BOLD, 18));
+		menuBar.add(dessert);
+		contentPane = new JPanel();
+		contentPane.setBorder(new EmptyBorder(5, 5, 5, 5));
+
+		setContentPane(contentPane);
+		contentPane.setLayout(new CardLayout(0, 0));
+		
+		JPanel panel = new JPanel();
+		contentPane.add(panel, "name_172006234356400");
+		panel.setLayout(null);
+		
+		JButton btnNewButton = new JButton("New button");
+		btnNewButton.setBounds(31, 32, 150, 171);
+		panel.add(btnNewButton);
+		
+		JButton btnNewButton_1 = new JButton("New button");
+		btnNewButton_1.setBounds(207, 35, 143, 168);
+		panel.add(btnNewButton_1);
+		
+		JButton btnNewButton_2 = new JButton("New button");
+		btnNewButton_2.setBounds(31, 231, 150, 171);
+		panel.add(btnNewButton_2);
+		
+		JButton btnNewButton_3 = new JButton("New button");
+		btnNewButton_3.setBounds(207, 231, 143, 171);
+		panel.add(btnNewButton_3);
+		
+		JSeparator separator = new JSeparator();
+		separator.setBounds(0, 432, 394, 2);
+		panel.add(separator);
+		
+		JScrollBar scrollBar = new JScrollBar();
+		scrollBar.setBounds(377, 0, 17, 434);
+		panel.add(scrollBar);
+	}
+}
